@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeritaNow - Portal Berita Terpercaya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d1b2a;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b2951 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .top-bar {
+            background-color: #1976d2;
+            padding: 8px 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .ticker {
+            white-space: nowrap;
+            animation: scroll 60s linear infinite;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .header-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #64b5f6;
+            text-decoration: none;
+        }
+
+        .search-box {
+            display: flex;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .search-box input {
+            background: none;
+            border: none;
+            padding: 10px 15px;
+            color: #ffffff;
+            outline: none;
+            width: 250px;
+        }
+
+        .search-box button {
+            background-color: #1976d2;
+            border: none;
+            padding: 10px 15px;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-box button:hover {
+            background-color: #1565c0;
+        }
+
+        /* Navigation */
+        .nav {
+            background-color: #1b2951;
+            padding: 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            margin: 0;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 15px 20px;
+            color: #ffffff;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background-color: #64b5f6;
+            color: #0d1b2a;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        /* Headline Section */
+        .headline {
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #1b2951 0%, #2c3e50 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+
+        .headline img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .headline-content {
+            padding: 30px;
+            position: relative;
+        }
+
+        .headline-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #64b5f6;
+            line-height: 1.3;
+        }
+
+        .headline-excerpt {
+            font-size: 16px;
+            color: #b0bec5;
+            margin-bottom: 15px;
+        }
+
+        .headline-meta {
+            font-size: 14px;
+            color: #78909c;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        /* News List */
+        .news-section h2 {
+            color: #64b5f6;
+            font-size: 24px;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #1976d2;
+            padding-bottom: 10px;
+        }
+
+        .news-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: rgba(27, 41, 81, 0.6);
+            padding: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .news-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .news-thumbnail {
+            flex-shrink: 0;
+            width: 120px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .news-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .news-content h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #ffffff;
+            line-height: 1.4;
+        }
+
+        .news-content p {
+            font-size: 14px;
+            color: #b0bec5;
+            margin-bottom: 8px;
+        }
+
+        .news-meta {
+            font-size: 12px;
+            color: #78909c;
+        }
+
+        /* Sidebar */
+        .sidebar h2 {
+            color: #64b5f6;
+            font-size: 20px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #1976d2;
+            padding-bottom: 8px;
+        }
+
+        .popular-item {
+            margin-bottom: 20px;
+            background: rgba(27, 41, 81, 0.4);
+            padding: 15px;
+            border-radius: 8px;
+            transition: background-color 0.3s;
+        }
+
+        .popular-item:hover {
+            background: rgba(27, 41, 81, 0.8);
+        }
+
+        .popular-item h4 {
+            font-size: 14px;
+            color: #ffffff;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .popular-meta {
+            font-size: 12px;
+            color: #78909c;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0d1b2a;
+            border-top: 1px solid #1b2951;
+            padding: 30px 0;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer p {
+            color: #78909c;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .footer-links a {
+            color: #64b5f6;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #1976d2;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-main {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .search-box input {
+                width: 200px;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-link {
+                padding: 12px 15px;
+                font-size: 14px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .headline-title {
+                font-size: 24px;
+            }
+
+            .news-item {
+                flex-direction: column;
+            }
+
+            .news-thumbnail {
+                width: 100%;
+                height: 150px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .headline-content {
+                padding: 20px;
+            }
+
+            .headline-title {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <!-- Running News Ticker -->
+        <div class="top-bar">
+            <div class="ticker">
+                🔴 BERITA TERKINI: Presiden Mengumumkan Kebijakan Baru untuk Ekonomi Digital • 
+                Harga Emas Dunia Naik 2.3% Hari Ini • 
+                Tim Nasional Indonesia Lolos ke Final Piala AFF • 
+                Teknologi AI Terbaru Diluncurkan di Jakarta • 
+                Cuaca Ekstrem Diprediksi Melanda Beberapa Wilayah
+            </div>
+        </div>
+        
+        <div class="header-main">
+            <a href="#" class="logo">BeritaNow</a>
+            <div class="search-box">
+                <input type="text" placeholder="Cari berita...">
+                <button>🔍</button>
+            </div>
+        </div>
+        
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-container">
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="#" class="nav-link">Beranda</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Politik</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Ekonomi</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Teknologi</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Olahraga</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Hiburan</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Internasional</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Sains</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Gaya Hidup</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Headline Section -->
+        <section class="headline">
+            <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=400&fit=crop" alt="Headline News">
+            <div class="headline-content">
+                <h1 class="headline-title">Revolusi Digital Mengubah Landscape Ekonomi Indonesia di Era Modern</h1>
+                <p class="headline-excerpt">
+                    Pemerintah meluncurkan program transformasi digital yang akan mengubah cara berbisnis dan bekerja di Indonesia. 
+                    Inisiatif ini diharapkan dapat meningkatkan produktivitas nasional hingga 35% dalam 3 tahun ke depan.
+                </p>
+                <div class="headline-meta">
+                    <span>📅 3 September 2025</span> • 
+                    <span>✍️ Tim Redaksi</span> • 
+                    <span>📖 5 menit baca</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- News List -->
+            <section class="news-section">
+                <h2>📰 Berita Terbaru</h2>
+                
+                <article class="news-item">
+                    <div class="news-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=120&h=80&fit=crop" alt="Politik">
+                    </div>
+                    <div class="news-content">
+                        <h3>DPR Setujui RUU Omnibus Law Cipta Kerja Jilid II dengan Fokus Kemudahan Investasi</h3>
+                        <p>Parlemen menyetujui revisi undang-undang yang akan mempermudah proses investasi asing dan domestik...</p>
+                        <div class="news-meta">Politik • 2 jam lalu</div>
+                    </div>
+                </article>
+
+                <article class="news-item">
+                    <div class="news-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=120&h=80&fit=crop" alt="Ekonomi">
+                    </div>
+                    <div class="news-content">
+                        <h3>Bank Indonesia Pertahankan Suku Bunga Acuan di Level 6% untuk Stabilitas Rupiah</h3>
+                        <p>Kebijakan moneter tetap ketat untuk menjaga inflasi dan memperkuat nilai tukar rupiah terhadap dolar...</p>
+                        <div class="news-meta">Ekonomi • 4 jam lalu</div>
+                    </div>
+                </article>
+
+                <article class="news-item">
+                    <div class="news-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=120&h=80&fit=crop" alt="Teknologi">
+                    </div>
+                    <div class="news-content">
+                        <h3>Startup Indonesia Raih Pendanaan Seri B Senilai $50 Juta untuk Ekspansi Regional</h3>
+                        <p>Platform e-commerce lokal berhasil menarik investor internasional untuk pengembangan fitur AI...</p>
+                        <div class="news-meta">Teknologi • 6 jam lalu</div>
+                    </div>
+                </article>
+
+                <article class="news-item">
+                    <div class="news-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=120&h=80&fit=crop" alt="Olahraga">
+                    </div>
+                    <div class="news-content">
+                        <h3>Timnas Indonesia Kalahkan Thailand 2-1 dalam Laga Semifinal Piala AFF 2024</h3>
+                        <p>Kemenangan dramatis di menit akhir membawa Garuda ke final untuk ketiga kalinya dalam sejarah...</p>
+                        <div class="news-meta">Olahraga • 8 jam lalu</div>
+                    </div>
+                </article>
+
+                <article class="news-item">
+                    <div class="news-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=120&h=80&fit=crop" alt="Internasional">
+                    </div>
+                    <div class="news-content">
+                        <h3>ASEAN Sepakat Bentuk Zona Ekonomi Digital Terintegrasi pada 2026</h3>
+                        <p>Kesepakatan bersejarah ini akan memudahkan perdagangan digital antar negara Asia Tenggara...</p>
+                        <div class="news-meta">Internasional • 10 jam lalu</div>
+                    </div>
+                </article>
+
+                <article class="news-item">
+                    <div class="news-thumbnail">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=80&fit=crop" alt="Sains">
+                    </div>
+                    <div class="news-content">
+                        <h3>Ilmuwan Indonesia Temukan Spesies Baru Ikan di Laut Banda dengan Teknologi AI</h3>
+                        <p>Penemuan menggunakan kamera bawah air bertenaga artificial intelligence ini dipublikasi di jurnal internasional...</p>
+                        <div class="news-meta">Sains • 12 jam lalu</div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <!-- Popular Articles -->
+                <section>
+                    <h2>🔥 Artikel Populer</h2>
+                    
+                    <article class="popular-item">
+                        <h4>5 Tips Investasi Saham untuk Pemula di Tahun 2025</h4>
+                        <div class="popular-meta">👁️ 15,420 views • 1 hari lalu</div>
+                    </article>
+                    
+                    <article class="popular-item">
+                        <h4>Cara Mudah Menggunakan ChatGPT untuk Produktivitas Kerja</h4>
+                        <div class="popular-meta">👁️ 12,891 views • 2 hari lalu</div>
+                    </article>
+                    
+                    <article class="popular-item">
+                        <h4>Resep Makanan Sehat untuk Diet Mediterania yang Sedang Trending</h4>
+                        <div class="popular-meta">👁️ 9,654 views • 3 hari lalu</div>
+                    </article>
+                    
+                    <article class="popular-item">
+                        <h4>Review Smartphone Flagship Terbaru: Perbandingan Fitur dan Harga</h4>
+                        <div class="popular-meta">👁️ 8,432 views • 4 hari lalu</div>
+                    </article>
+                    
+                    <article class="popular-item">
+                        <h4>Panduan Lengkap Traveling Hemat ke Destinasi Wisata Indonesia</h4>
+                        <div class="popular-meta">👁️ 7,215 views • 5 hari lalu</div>
+                    </article>
+                </section>
+
+                <!-- Recommendations -->
+                <section style="margin-top: 40px;">
+                    <h2>💡 Rekomendasi</h2>
+                    
+                    <article class="popular-item">
+                        <h4>Analisis: Dampak Kenaikan Harga BBM Terhadap Inflasi Nasional</h4>
+                        <div class="popular-meta">Ekonomi • Direkomendasikan</div>
+                    </article>
+                    
+                    <article class="popular-item">
+                        <h4>Eksklusif: Wawancara dengan CEO Unicorn Indonesia Terbaru</h4>
+                        <div class="popular-meta">Bisnis • Wawancara Khusus</div>
+                    </article>
+                    
+                    <article class="popular-item">
+                        <h4>Opini: Masa Depan Energi Terbarukan di Indonesia</h4>
+                        <div class="popular-meta">Lingkungan • Artikel Opini</div>
+                    </article>
+                    
+                    <article class="popular-item">
+                        <h4>Laporan Khusus: Kondisi Pendidikan Digital Pasca Pandemi</h4>
+                        <div class="popular-meta">Pendidikan • Laporan Mendalam</div>
+                    </article>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 BeritaNow. Hak Cipta Dilindungi Undang-Undang.</p>
+            <p>Portal berita terpercaya dengan informasi akurat dan terkini.</p>
+            <div class="footer-links">
+                <a href="#">Tentang Kami</a>
+                <a href="#">Kebijakan Privasi</a>
+                <a href="#">Syarat & Ketentuan</a>
+                <a href="#">Hubungi Redaksi</a>
+                <a href="#">Karir</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple search functionality
+        document.querySelector('.search-box button').addEventListener('click', function() {
+            const query = document.querySelector('.search-box input').value;
+            if (query.trim()) {
+                alert('Mencari: ' + query + '\n(Fitur pencarian akan diintegrasikan dengan backend)');
+            }
+        });
+
+        document.querySelector('.search-box input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.search-box button').click();
+            }
+        });
+
+        // Add smooth scrolling for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

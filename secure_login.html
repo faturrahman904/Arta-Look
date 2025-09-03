@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Admin - BeritaNow</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0d1b2a 0%, #1b2951 50%, #2c3e50 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(100, 181, 246, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .particle:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .particle:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .particle:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            top: 40%;
+            left: 70%;
+            animation-delay: 4s;
+        }
+
+        .particle:nth-child(4) {
+            width: 40px;
+            height: 40px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 1s;
+        }
+
+        .particle:nth-child(5) {
+            width: 70px;
+            height: 70px;
+            top: 10%;
+            left: 60%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+                opacity: 0.7;
+            }
+        }
+
+        /* Main login container */
+        .login-container {
+            background: rgba(27, 41, 81, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 60px 50px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            z-index: 10;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Website logo and title */
+        .logo-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .website-name {
+            font-size: 42px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #64b5f6, #1976d2, #0d47a1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px rgba(100, 181, 246, 0.3);
+        }
+
+        .website-subtitle {
+            color: #b0bec5;
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Login form */
+        .login-form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 12px;
+            color: #e1e8ed;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 18px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #64b5f6;
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 0 0 4px rgba(100, 181, 246, 0.2),
+                0 8px 25px rgba(100, 181, 246, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .form-input::placeholder {
+            color: #78909c;
+        }
+
+        /* Login button */
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #1976d2, #1565c0, #0d47a1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .login-btn:hover:before {
+            left: 100%;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 12px 30px rgba(25, 118, 210, 0.4),
+                0 0 20px rgba(100, 181, 246, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .login-btn:disabled {
+            background: linear-gradient(135deg, #546e7a, #455a64);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .login-btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Security status */
+        .security-status {
+            margin-top: 25px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .security-normal {
+            background: rgba(76, 175, 80, 0.1);
+            color: #4caf50;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .security-warning {
+            background: rgba(255, 152, 0, 0.1);
+            color: #ff9800;
+            border: 1px solid rgba(255, 152, 0, 0.3);
+        }
+
+        .security-danger {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+
+        .security-blocked {
+            background: rgba(139, 69, 19, 0.1);
+            color: #d84315;
+            border: 1px solid rgba(139, 69, 19, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(244, 67, 54, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(244, 67, 54, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(244, 67, 54, 0);
+            }
+        }
+
+        /* Error messages */
+        .error-message {
+            background: rgba(244, 67, 54, 0.1);
+            color: #f44336;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            border: 1px solid rgba(244, 67, 54, 0.3);
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        /* Success messages */
+        .success-message {
+            background: rgba(76, 175, 80, 0.1);
+            color: #4caf50;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: center;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        /* Countdown timer */
+        .countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #f44336;
+            margin-top: 10px;
+        }
+
+        /* Loading spinner */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 40px 30px;
+                margin: 20px;
+                border-radius: 15px;
+            }
+
+            .website-name {
+                font-size: 32px;
+            }
+
+            .form-input, .login-btn {
+                padding: 15px 18px;
+                font-size: 15px;
+            }
+        }
+
+        /* Security indicators */
+        .security-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4caf50;
+            animation: blink 2s infinite;
+        }
+
+        .security-indicator.warning {
+            background: #ff9800;
+        }
+
+        .security-indicator.danger {
+            background: #f44336;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="login-container">
+        <div class="security-indicator" id="securityIndicator"></div>
+        
+        <div class="logo-section">
+            <div class="website-name">BeritaNow</div>
+            <div class="website-subtitle">Admin Panel Access</div>
+        </div>
+
+        <form class="login-form" id="loginForm">
+            <div class="form-group">
+                <label class="form-label">Username</label>
+                <input 
+                    type="text" 
+                    class="form-input" 
+                    id="username" 
+                    placeholder="Masukkan username admin"
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Password</label>
+                <input 
+                    type="password" 
+                    class="form-input" 
+                    id="password" 
+                    placeholder="Masukkan password admin"
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                <span id="loginBtnText">Masuk ke Dashboard</span>
+            </button>
+        </form>
+
+        <div class="security-status security-normal" id="securityStatus">
+            🔒 Sistem Keamanan: Normal
+        </div>
+
+        <div id="messageContainer"></div>
+    </div>
+
+    <script>
+        class SecureLogin {
+            constructor() {
+                this.correctUsername = 'admin';
+                this.correctPassword = 'iyabuzi';
+                this.maxAttempts = 5;
+                this.lockoutTime = 15; // 15 minutes in minutes
+                this.attemptCount = this.getAttemptCount();
+                this.lockoutEnd = this.getLockoutEnd();
+                
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.checkLockoutStatus();
+                this.updateSecurityStatus();
+                this.startSecurityMonitoring();
+            }
+
+            setupEventListeners() {
+                const loginForm = document.getElementById('loginForm');
+                const usernameInput = document.getElementById('username');
+                const passwordInput = document.getElementById('password');
+
+                loginForm.addEventListener('submit', (e) => this.handleLogin(e));
+                
+                // Real-time input validation
+                usernameInput.addEventListener('input', () => this.validateInput());
+                passwordInput.addEventListener('input', () => this.validateInput());
+                
+                // Prevent right-click and common shortcuts
+                document.addEventListener('contextmenu', (e) => e.preventDefault());
+                document.addEventListener('keydown', (e) => this.handleKeyboard(e));
+            }
+
+            handleKeyboard(e) {
+                // Prevent F12, Ctrl+Shift+I, Ctrl+U, etc.
+                if (e.key === 'F12' || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'I') ||
+                    (e.ctrlKey && e.shiftKey && e.key === 'C') ||
+                    (e.ctrlKey && e.key === 'u')) {
+                    e.preventDefault();
+                    this.showMessage('⚠️ Akses developer tools diblokir!', 'error');
+                }
+            }
+
+            validateInput() {
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                if (username.length > 0 || password.length > 0) {
+                    this.updateSecurityIndicator('warning');
+                } else {
+                    this.updateSecurityIndicator('normal');
+                }
+            }
+
+            async handleLogin(e) {
+                e.preventDefault();
+                
+                if (this.isLockedOut()) {
+                    this.showLockoutMessage();
+                    return;
+                }
+
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                this.showLoading(true);
+                
+                // Simulate processing time for security
+                await this.delay(1500);
+                
+                if (this.validateCredentials(username, password)) {
+                    this.handleSuccessfulLogin();
+                } else {
+                    this.handleFailedLogin();
+                }
+                
+                this.showLoading(false);
+            }
+
+            validateCredentials(username, password) {
+                return username === this.correctUsername && password === this.correctPassword;
+            }
+
+            handleSuccessfulLogin() {
+                this.clearAttempts();
+                this.showMessage('✅ Login berhasil! Mengalihkan ke dashboard...', 'success');
+                this.updateSecurityIndicator('normal');
+                
+                setTimeout(() => {
+                    // Here you would redirect to the dashboard
+                    // For demo purposes, we'll show the dashboard HTML
+                    this.redirectToDashboard();
+                }, 2000);
+            }
+
+            handleFailedLogin() {
+                this.attemptCount++;
+                this.saveAttemptCount();
+                
+                const remainingAttempts = this.maxAttempts - this.attemptCount;
+                
+                if (remainingAttempts <= 0) {
+                    this.lockAccount();
+                } else {
+                    this.showFailureMessage(remainingAttempts);
+                    this.updateSecurityStatus();
+                }
+                
+                // Clear form
+                document.getElementById('loginForm').reset();
+            }
+
+            showFailureMessage(remainingAttempts) {
+                const messages = [
+                    `❌ Username atau password salah! Sisa percobaan: ${remainingAttempts}`,
+                    `⚠️ Login gagal! Hanya ${remainingAttempts} percobaan tersisa!`,
+                    `🚨 Akses ditolak! ${remainingAttempts} kesempatan lagi sebelum akun dikunci!`,
+                    `⛔ Kredensial tidak valid! ${remainingAttempts} percobaan terakhir!`,
+                    `🔒 Login gagal! Akun akan dikunci setelah ${remainingAttempts} kesalahan lagi!`
+                ];
+                
+                const messageIndex = this.maxAttempts - remainingAttempts - 1;
+                this.showMessage(messages[messageIndex] || messages[0], 'error');
+                
+                if (remainingAttempts <= 2) {
+                    this.updateSecurityIndicator('danger');
+                } else if (remainingAttempts <= 3) {
+                    this.updateSecurityIndicator('warning');
+                }
+            }
+
+            lockAccount() {
+                const lockoutEnd = new Date();
+                lockoutEnd.setMinutes(lockoutEnd.getMinutes() + this.lockoutTime);
+                
+                this.lockoutEnd = lockoutEnd.getTime();
+                this.saveLockoutEnd();
+                
+                this.showMessage('🚨 Akun dikunci karena terlalu banyak percobaan login yang gagal!', 'error');
+                this.showLockoutMessage();
+                this.updateSecurityIndicator('danger');
+                this.updateSecurityStatus();
+            }
+
+            showLockoutMessage() {
+                const remainingTime = this.getRemainingLockoutTime();
+                const minutes = Math.ceil(remainingTime / (1000 * 60));
+                
+                this.showMessage(
+                    `🔒 Akun dikunci selama ${minutes} menit karena terlalu banyak percobaan login yang salah!`,
+                    'blocked'
+                );
+                
+                this.startCountdown();
+                this.disableForm(true);
+            }
+
+            startCountdown() {
+                const countdownInterval = setInterval(() => {
+                    const remainingTime = this.getRemainingLockoutTime();
+                    
+                    if (remainingTime <= 0) {
+                        clearInterval(countdownInterval);
+                        this.clearLockout();
+                        return;
+                    }
+                    
+                    const minutes = Math.floor(remainingTime / (1000 * 60));
+                    const seconds = Math.floor((remainingTime % (1000 * 60)) / 1000);
+                    
+                    let messageContainer = document.getElementById('messageContainer');
+                    const countdownElement = messageContainer.querySelector('.countdown');
+                    
+                    if (countdownElement) {
+                        countdownElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                    } else {
+                        const countdownDiv = document.createElement('div');
+                        countdownDiv.className = 'countdown';
+                        countdownDiv.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                        messageContainer.appendChild(countdownDiv);
+                    }
+                }, 1000);
+            }
+
+            clearLockout() {
+                this.attemptCount = 0;
+                this.lockoutEnd = 0;
+                this.clearAttempts();
+                this.clearLockoutEnd();
+                this.disableForm(false);
+                this.showMessage('🔓 Lockout berakhir. Anda dapat mencoba login kembali.', 'success');
+                this.updateSecurityStatus();
+                this.updateSecurityIndicator('normal');
+                
+                // Clear countdown
+                const countdown = document.querySelector('.countdown');
+                if (countdown) countdown.remove();
+            }
+
+            isLockedOut() {
+                return this.lockoutEnd && new Date().getTime() < this.lockoutEnd;
+            }
+
+            getRemainingLockoutTime() {
+                return this.lockoutEnd - new Date().getTime();
+            }
+
+            checkLockoutStatus() {
+                if (this.isLockedOut()) {
+                    this.showLockoutMessage();
+                } else if (this.lockoutEnd) {
+                    this.clearLockout();
+                }
+            }
+
+            updateSecurityStatus() {
+                const statusElement = document.getElementById('securityStatus');
+                const remainingAttempts = this.maxAttempts - this.attemptCount;
+                
+                if (this.isLockedOut()) {
+                    statusElement.className = 'security-status security-blocked';
+                    statusElement.textContent = '🚨 Akun Dikunci - Sistem Keamanan Aktif';
+                } else if (remainingAttempts <= 1) {
+                    statusElement.className = 'security-status security-danger';
+                    statusElement.textContent = `⚠️ Status: Kritis - ${remainingAttempts} Percobaan Tersisa`;
+                } else if (remainingAttempts <= 3) {
+                    statusElement.className = 'security-status security-warning';
+                    statusElement.textContent = `⚠️ Status: Waspada - ${remainingAttempts} Percobaan Tersisa`;
+                } else {
+                    statusElement.className = 'security-status security-normal';
+                    statusElement.textContent = '🔒 Sistem Keamanan: Normal';
+                }
+            }
+
+            updateSecurityIndicator(level) {
+                const indicator = document.getElementById('securityIndicator');
+                indicator.className = 'security-indicator';
+                
+                if (level === 'warning') {
+                    indicator.classList.add('warning');
+                } else if (level === 'danger') {
+                    indicator.classList.add('danger');
+                }
+            }
+
+            startSecurityMonitoring() {
+                // Monitor for suspicious activity
+                let idleTime = 0;
+                const idleInterval = setInterval(() => {
+                    idleTime++;
+                    if (idleTime > 300) { // 5 minutes idle
+                        this.showMessage('⏰ Sesi akan berakhir karena tidak aktif', 'warning');
+                    }
+                }, 1000);
+
+                // Reset idle time on activity
+                document.addEventListener('mousemove', () => idleTime = 0);
+                document.addEventListener('keypress', () => idleTime = 0);
+            }
+
+            showLoading(show) {
+                const loginBtn = document.getElementById('loginBtn');
+                const loginBtnText = document.getElementById('loginBtnText');
+                
+                if (show) {
+                    loginBtn.disabled = true;
+                    loginBtnText.innerHTML = '<span class="loading"></span>Memproses...';
+                } else {
+                    loginBtn.disabled = false;
+                    loginBtnText.textContent = 'Masuk ke Dashboard';
+                }
+            }
+
+            disableForm(disable) {
+                const inputs = document.querySelectorAll('input, button');
+                inputs.forEach(input => input.disabled = disable);
+            }
+
+            showMessage(message, type) {
+                const messageContainer = document.getElementById('messageContainer');
+                messageContainer.innerHTML = '';
+                
+                const messageDiv = document.createElement('div');
+                messageDiv.className = type === 'success' ? 'success-message' : 
+                                     type === 'blocked' ? 'error-message security-blocked' : 'error-message';
+                messageDiv.textContent = message;
+                
+                messageContainer.appendChild(messageDiv);
+                
+                if (type !== 'blocked') {
+                    setTimeout(() => {
+                        if (messageDiv.parentNode) {
+                            messageDiv.remove();
+                        }
+                    }, 5000);
+                }
+            }
+
+            redirectToDashboard() {
+                // Create dashboard HTML content
+                const dashboardHTML = document.querySelector('body').innerHTML;
+                document.body.innerHTML = `
+                    <div style="text-align: center; padding: 50px; color: white;">
+                        <h1>🎉 Login Berhasil!</h1>
+                        <p>Mengalihkan ke dashboard admin...</p>
+                        <div class="loading" style="margin: 20px auto;"></div>
+                    </div>
+                `;
+                
+                setTimeout(() => {
+                    // In a real application, you would redirect to the dashboard
+                    alert('Login berhasil! Anda akan diarahkan ke dashboard admin.');
+                    // window.location.href = 'news_admin_dashboard.html';
+                }, 2000);
+            }
+
+            // Local storage methods
+            getAttemptCount() {
+                return parseInt(sessionStorage.getItem('loginAttempts') || '0');
+            }
+
+            saveAttemptCount() {
+                sessionStorage.setItem('loginAttempts', this.attemptCount.toString());
+            }
+
+            clearAttempts() {
+                sessionStorage.removeItem('loginAttempts');
+                this.attemptCount = 0;
+            }
+
+            getLockoutEnd() {
+                return parseInt(sessionStorage.getItem('lockoutEnd') || '0');
+            }
+
+            saveLockoutEnd() {
+                sessionStorage.setItem('lockoutEnd', this.lockoutEnd.toString());
+            }
+
+            clearLockoutEnd() {
+                sessionStorage.removeItem('lockoutEnd');
+                this.lockoutEnd = 0;
+            }
+
+            delay(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+        }
+
+        // Initialize the secure login system when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            new SecureLogin();
+        });
+
+        // Additional security measures
+        window.addEventListener('beforeunload', (e) => {
+            // Warn user before leaving
+            e.returnValue = 'Apakah Anda yakin ingin meninggalkan halaman login?';
+        });
+
+        // Disable console access
+        setInterval(() => {
+            if (typeof console.clear === 'function') {
+                console.clear();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
